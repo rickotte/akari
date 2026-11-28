@@ -524,7 +524,9 @@ html:not(.book-mode) .leaf { min-height: 640px; }
   next.addEventListener('click', function () { goTo(current + 1); });
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     var id = a.getAttribute('href').slice(1);
-    var target = id === 'get' ? n - 1 : leaves.findIndex(function (l) { return l.id === id; });
+    // The page that holds the target (a page itself, or a section inside one, like #get).
+    var el = document.getElementById(id);
+    var target = el ? leaves.findIndex(function (l) { return l === el || l.contains(el); }) : -1;
     if (target >= 0) a.addEventListener('click', function (e) { e.preventDefault(); goTo(target); });
   });
   // Keyboard users tabbing into a later page are taken to it.
