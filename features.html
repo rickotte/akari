@@ -1,0 +1,177 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features · Akari 明かり</title>
+<meta name="description" content="What Akari tracks and how: the category pie, the daily report, history, reminders, tasks, voice commands and the optional local AI.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="assets/favicon-64.png">
+<link rel="stylesheet" href="assets/site.css">
+<script>try { var t = localStorage.getItem('akari-site-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<style>
+.listen { display: inline-flex; align-items: center; gap: 12px; border: 2.5px solid var(--ink); background: var(--panel); padding: 8px 18px 8px 10px; border-radius: 999px; box-shadow: var(--pop); font-weight: 700; }
+.listen .mic { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); border: 2px solid var(--ink); }
+.listen .mic svg { width: 18px; height: 18px; }
+.heard { font-family: var(--font-letter); font-size: 16px; border-left: 4px solid var(--accent); padding: 4px 0 4px 12px; color: var(--muted); margin: 18px 0 0; }
+.visual { display: flex; flex-direction: column; align-items: flex-start; }
+.chat { display: grid; gap: 12px; width: 100%; }
+.msg { max-width: 86%; padding: 12px 18px; border: 2.5px solid var(--ink); font-size: 16px; line-height: 1.45; margin: 0; }
+.msg.you { justify-self: end; background: var(--accent); color: var(--accent-ink); border-radius: 18px 18px 4px 18px; font-weight: 700; }
+.msg.her { justify-self: start; background: var(--bubble-bg); color: var(--bubble-ink); border-color: var(--bubble-ink); border-radius: 18px 18px 18px 4px; font-family: var(--font-letter); }
+.msg.her small { display: block; font-family: var(--font-body); color: #6d5f55; font-size: 12.5px; margin-top: 4px; }
+.models { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px; width: 100%; }
+.models div { border: 2px dashed var(--line); padding: 10px 12px; font-size: 14px; line-height: 1.4; }
+.models b { display: block; font-family: var(--font-sfx); font-weight: 400; letter-spacing: .06em; font-size: 19px; color: var(--accent); }
+.also { margin-top: 64px; }
+.also h3 { font-size: 20px; }
+.also p { margin: 0; font-size: 15px; }
+@media (max-width: 640px) { .models { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html"><img src="assets/akari-logo.png" alt="" width="42" height="42"><b>AKARI</b><span class="hanko" lang="ja" aria-hidden="true">明かり</span></a>
+    <nav aria-label="Pages">
+      <a href="features.html" aria-current="page">Features</a>
+      <a href="download.html">Download</a>
+      <a href="privacy.html">Privacy</a>
+      <button class="theme-btn" id="theme" type="button" aria-label="Switch to the night page">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="doc-head">
+      <p class="kicker">Features</p>
+      <h1>What she keeps an eye on</h1>
+      <p class="lead">Akari sits in your tray and notes what's in front of you. Here's what she does with it. Screenshots show a made-up day.</p>
+      <ul class="toc">
+        <li><a href="#pie">The pie</a></li><li><a href="#report">Daily report</a></li><li><a href="#history">History</a></li>
+        <li><a href="#reminders">Reminders</a></li><li><a href="#tasks">Tasks</a></li><li><a href="#voice">Voice</a></li><li><a href="#ai">Local AI</a></li>
+      </ul>
+    </div>
+
+    <section class="topic" id="pie">
+      <div class="topic-text">
+        <p class="tag">The pie</p>
+        <h2>Your day, sorted</h2>
+        <p>Every app, game and site is filed as <b>Category › Subcategory › Item</b>, like Programming › VS Code › tide-notes, or Entertainment › YouTube › Shorts.</p>
+        <p>Filed something wrong? One click moves it, and past days follow. The clock stops when you step away; videos and full-screen games still count.</p>
+      </div>
+      <div>
+        <img class="shot only-light" src="assets/shots/day-light.webp" width="1500" height="1000" loading="lazy" alt="The Day tab: today's split pie, 7 hours 36 minutes of screen time and category bars">
+        <img class="shot only-dark" src="assets/shots/day-dark.webp" width="1500" height="1000" loading="lazy" alt="The Day tab in the night theme">
+      </div>
+    </section>
+
+    <section class="topic" id="report">
+      <div class="topic-text">
+        <p class="tag">The verdict</p>
+        <h2>A report every night</h2>
+        <p>At the time you pick (11 pm by default), your day arrives as one page: the pie, total time, the change from yesterday and your weekly average, highlights, and Akari's verdict.</p>
+        <p>Save it as a PNG or as Markdown.</p>
+      </div>
+      <div>
+        <img class="shot only-light" src="assets/shots/report-light.webp" width="1100" height="907" loading="lazy" alt="Today's report: a category pie, screen time 7h 36m, 8% less than yesterday, and highlights">
+        <img class="shot only-dark" src="assets/shots/report-dark.webp" width="1100" height="907" loading="lazy" alt="Today's report in the night theme">
+      </div>
+    </section>
+
+    <section class="topic" id="history">
+      <div class="topic-text">
+        <p class="tag">History</p>
+        <h2>Weeks and months</h2>
+        <p>A calendar shaded by screen time, day-by-day bars in the pie's colours, your busiest day and the change from last week. Click a day to open it.</p>
+      </div>
+      <div>
+        <img class="shot only-light" src="assets/shots/history-light.webp" width="1100" height="907" loading="lazy" alt="The History tab: a November calendar shaded by hours and stacked day-by-day bars">
+        <img class="shot only-dark" src="assets/shots/history-dark.webp" width="1100" height="907" loading="lazy" alt="The History tab in the night theme">
+      </div>
+    </section>
+
+    <section class="topic" id="reminders">
+      <div class="topic-text">
+        <p class="tag">Time's up</p>
+        <h2>Limits she enforces in person</h2>
+        <p>“Shorts for 30 minutes a day.” “Gaming for 2 hours.” “A break after 50 minutes of coding.” Set a limit on a category, a game, a site or a page, per day or per sitting.</p>
+        <p>She pops up only while you're on it: <b>OK, stopping</b>, <b>5 more minutes</b> or <b>Ignore today</b>.</p>
+      </div>
+      <div class="shot-stack">
+        <img class="shot only-light" src="assets/shots/reminders-light.webp" width="1100" height="907" loading="lazy" alt="The Reminders tab with rules for YouTube Shorts, Gaming, a screen break and social media">
+        <img class="shot only-dark" src="assets/shots/reminders-dark.webp" width="1100" height="907" loading="lazy" alt="The Reminders tab in the night theme">
+        <img class="float only-light" src="assets/shots/popup-light.webp" width="640" height="500" loading="lazy" alt="The reminder pop-up with Akari sitting on it">
+        <img class="float only-dark" src="assets/shots/popup-dark.webp" width="640" height="521" loading="lazy" alt="The reminder pop-up in the night theme">
+      </div>
+    </section>
+
+    <section class="topic" id="tasks" style="padding-top:96px">
+      <div class="topic-text">
+        <p class="tag">Tasks</p>
+        <h2>To-dos that nag</h2>
+        <p>Type “submit the report tomorrow at 5pm, remind me an hour before” and the form fills itself, instantly and offline. When it's time, she pops up with <b>Done</b>, <b>Remind me in 30 min</b> or <b>Dismiss</b>.</p>
+      </div>
+      <div>
+        <img class="shot only-light" src="assets/shots/tasks-light.webp" width="1100" height="913" loading="lazy" alt="The Tasks tab: a Tell Akari box, a new-task form and tasks grouped by Today and Upcoming">
+        <img class="shot only-dark" src="assets/shots/tasks-dark.webp" width="1100" height="913" loading="lazy" alt="The Tasks tab in the night theme">
+      </div>
+    </section>
+
+    <section class="topic" id="voice">
+      <div class="topic-text">
+        <p class="tag">Voice</p>
+        <h2>Talk to her, even mid-game</h2>
+        <p>Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd> anywhere. A small card listens without stealing focus, then adds the task, answers the question or drafts the limit.</p>
+        <p class="small">Speech is turned into text on your PC by a local Whisper model (75 MB, downloaded once if you turn voice on). Audio is never saved or sent.</p>
+      </div>
+      <div class="panel visual">
+        <span class="caption">LISTENING</span>
+        <span class="listen" aria-hidden="true"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span>Listening…</span>
+        <p class="heard">“Remind me to order food for my cat before 6pm today”</p>
+        <p class="heard">“Don't let me watch Shorts more than 20 minutes a day”</p>
+        <p class="heard">“How much did I game this week?”</p>
+      </div>
+    </section>
+
+    <section class="topic" id="ai">
+      <div class="topic-text">
+        <p class="tag">Local AI · optional</p>
+        <h2>A brain on your own PC</h2>
+        <p>Off until you switch it on. Then she labels what you're working on, writes her own verdicts, files apps she doesn't know, and answers questions from your real numbers.</p>
+        <p>No cloud, no account, no API key. It sleeps when she isn't thinking and gets out of the way when a game starts.</p>
+      </div>
+      <div class="panel visual">
+        <span class="caption accent">ASK AKARI</span>
+        <div class="chat">
+          <p class="msg you">How much did I game this week?</p>
+          <p class="msg her">9 hours 15 minutes, every minute of it Ronin Drift. I'm not judging. I'm counting.<small>an example · answers come from read-only queries on your data</small></p>
+        </div>
+        <div class="models">
+          <div><b>LIGHT</b>Qwen 2.5 3B, 1.9 GB. Fine on laptops.</div>
+          <div><b>FULL</b>Qwen 2.5 7B, 4.7 GB. Wants a graphics card.</div>
+          <div><b>OLLAMA</b>Already running it? Use that.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-3 also">
+      <div class="panel"><span class="caption">SITES</span><h3>Which site, which video</h3><p>The optional browser extension tells her the site, the YouTube video and channel, and whether it's Shorts.</p></div>
+      <div class="panel"><span class="caption">GAMES</span><h3>Games by name</h3><p>Steam, Epic and GOG games are recognised, Proton games on Linux too.</p></div>
+      <div class="panel"><span class="caption">PERSONA</span><h3>Shaped by you</h3><p>On first run she asks what to call you and whether to break bad news gently or roast you.</p></div>
+    </div>
+
+    <p style="margin-top:48px"><a class="btn btn-primary btn-big" href="download.html">Download Akari</a></p>
+  </main>
+
+  <footer class="site-foot">
+    <p><a href="index.html">Home</a><a href="download.html">Download</a><a href="privacy.html">Privacy</a></p>
+    <p>Akari v0.1.0 · a hobby project</p>
+  </footer>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

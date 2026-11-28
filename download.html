@@ -1,0 +1,144 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download · Akari 明かり</title>
+<meta name="description" content="Download Akari 0.1.0 for Windows or Linux, plus the optional browser extension, with install steps.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="assets/favicon-64.png">
+<link rel="stylesheet" href="assets/site.css">
+<script>try { var t = localStorage.getItem('akari-site-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<style>
+.win { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 36px; align-items: center; margin-top: 32px; }
+.win .side { display: flex; flex-direction: column; gap: 4px; }
+@media (max-width: 760px) { .win { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html"><img src="assets/akari-logo.png" alt="" width="42" height="42"><b>AKARI</b><span class="hanko" lang="ja" aria-hidden="true">明かり</span></a>
+    <nav aria-label="Pages">
+      <a href="features.html">Features</a>
+      <a href="download.html" aria-current="page">Download</a>
+      <a href="privacy.html">Privacy</a>
+      <button class="theme-btn" id="theme" type="button" aria-label="Switch to the night page">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="doc-head">
+      <p class="kicker">Version 0.1.0 · free</p>
+      <h1>Download Akari</h1>
+      <p class="lead">For 64-bit Windows 10 and 11, and x64 Linux.</p>
+      <ul class="toc"><li><a href="#windows">Windows</a></li><li><a href="#linux">Linux</a></li><li><a href="#extension">Browser extension</a></li></ul>
+    </div>
+
+    <div class="panel dl-card main win" id="windows">
+      <span class="caption accent">WINDOWS</span>
+      <div>
+        <h3>Windows 10 &amp; 11</h3>
+        <p class="file">Akari-Setup-0.1.0.exe</p>
+        <div class="meta"><span class="chip hot">Installer</span><span class="chip">138 MB</span><span class="chip">v0.1.0</span></div>
+        <ol class="steps">
+          <li>Run the installer. It installs for your user only, so there's no admin prompt.</li>
+          <li>Windows may say it doesn't recognise the app, because the installer isn't signed yet. Choose <b>More info → Run anyway</b>.</li>
+          <li>Akari starts in the tray and introduces herself.</li>
+        </ol>
+      </div>
+      <div class="side">
+        <a class="btn btn-primary btn-big" href="https://github.com/rickotte/akari/releases/download/v0.1.0/Akari-Setup-0.1.0.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20h16"/></svg>
+          Download for Windows
+        </a>
+        <details class="hash"><summary>SHA-256</summary><code>1e6392fa22a1b4db35ef638fbf402205584b7526852eb93d9432344efe1f2f93</code></details>
+      </div>
+    </div>
+
+    <h2 class="sec-title" id="linux">Linux</h2>
+    <div class="grid-3">
+      <div class="panel dl-card">
+        <span class="caption">ANY DISTRO</span>
+        <h3>AppImage</h3>
+        <p class="file">Akari-0.1.0-x86_64.AppImage · 130 MB</p>
+        <p>Make it executable and run it. Needs <code>fuse3</code>, which most desktops have.</p>
+        <div class="cmd"><code>chmod +x Akari-0.1.0-x86_64.AppImage &amp;&amp; ./Akari-0.1.0-x86_64.AppImage</code><button class="copy" type="button">Copy</button></div>
+        <a class="btn" href="https://github.com/rickotte/akari/releases/download/v0.1.0/Akari-0.1.0-x86_64.AppImage">Download AppImage</a>
+        <details class="hash"><summary>SHA-256</summary><code>6da3a5aaa843d3d1ec9da18ad457571c6e20cb301c72571d8af2fa834563b44c</code></details>
+      </div>
+      <div class="panel dl-card">
+        <span class="caption">DEBIAN · UBUNTU · MINT</span>
+        <h3>.deb</h3>
+        <p class="file">akari_0.1.0_amd64.deb · 118 MB</p>
+        <p>Installs to <code>/opt/Akari</code> with a menu entry.</p>
+        <div class="cmd"><code>sudo apt install ./akari_0.1.0_amd64.deb</code><button class="copy" type="button">Copy</button></div>
+        <a class="btn" href="https://github.com/rickotte/akari/releases/download/v0.1.0/akari_0.1.0_amd64.deb">Download .deb</a>
+        <details class="hash"><summary>SHA-256</summary><code>937f8bc441ff46ef8ca0ad16743ff0349d8af26b7d0a5d93a378c1c19ccc7181</code></details>
+      </div>
+      <div class="panel dl-card">
+        <span class="caption">ARCH · CACHYOS · MANJARO</span>
+        <h3>pacman</h3>
+        <p class="file">akari-activity-0.1.0-1-x86_64.pkg.tar.zst · 141 MB</p>
+        <p>Remove later with <code>sudo pacman -R akari-activity</code>.</p>
+        <div class="cmd"><code>sudo pacman -U ./akari-activity-0.1.0-1-x86_64.pkg.tar.zst</code><button class="copy" type="button">Copy</button></div>
+        <a class="btn" href="https://github.com/rickotte/akari/releases/download/v0.1.0/akari-activity-0.1.0-1-x86_64.pkg.tar.zst">Download .pkg.tar.zst</a>
+        <details class="hash"><summary>SHA-256</summary><code>57c9aeadd8bee9e03ada06487a7ebce09b8dd0346c951cf51d929664735c18db</code></details>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:24px">
+      <div class="panel">
+        <span class="caption">WINDOW TRACKING</span>
+        <p>Wayland doesn't let apps see other windows, so it depends on your desktop:</p>
+        <table class="track">
+          <tr><td>X11 / Xorg (Xfce, Cinnamon, MATE, i3, GNOME on Xorg…)</td><td class="yes">✓ Works</td></tr>
+          <tr><td>KDE Plasma on Wayland</td><td class="yes">✓ Works</td></tr>
+          <tr><td>Sway, Hyprland</td><td class="yes">✓ Works</td></tr>
+          <tr><td>GNOME on Wayland: choose “GNOME on Xorg” at login</td><td class="no">✗ No</td></tr>
+        </table>
+      </div>
+      <div class="panel">
+        <span class="caption">GOOD TO KNOW</span>
+        <ul>
+          <li><b>Tray icon on GNOME</b> needs the “AppIndicator and KStatusNotifierItem Support” extension.</li>
+          <li><b>The optional AI</b> uses the graphics card through Vulkan; without it, it runs on the processor.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="sec-title" id="extension">Browser extension <span class="small" style="font-family:var(--font-body)">optional</span></h2>
+    <div class="grid-2">
+      <div class="panel">
+        <span class="caption">WHAT IT DOES</span>
+        <p>Tells Akari which site and YouTube video you're on, so the pie can say “YouTube › Shorts” instead of just “Brave”. It talks only to Akari on your own PC.</p>
+        <p style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 0">
+          <a class="btn" href="https://github.com/rickotte/akari/releases/download/v0.1.0/akari-bridge-chromium-0.1.0.zip">Chrome, Brave, Edge <small>39 KB</small></a>
+          <a class="btn" href="https://github.com/rickotte/akari/releases/download/v0.1.0/akari-bridge-firefox-0.1.0.zip">Firefox <small>39 KB</small></a>
+        </p>
+        <p class="small" style="margin:14px 0 0">On Windows the installer already includes it: ⚙ Settings → Browser extension opens its folder.</p>
+      </div>
+      <div class="panel">
+        <span class="caption">INSTALL</span>
+        <ol class="steps">
+          <li><b>Chrome, Brave, Edge:</b> unzip it, open <code>chrome://extensions</code>, turn on <b>Developer mode</b>, click <b>Load unpacked</b> and pick the folder.</li>
+          <li><b>Firefox:</b> open <code>about:debugging</code> → This Firefox → <b>Load Temporary Add-on</b> and pick <code>manifest.json</code>.</li>
+          <li>In Akari, copy the pairing code from ⚙ Settings → Browser extension, paste it into the extension and press <b>Save</b>.</li>
+        </ol>
+      </div>
+    </div>
+
+    <p class="small" style="margin-top:40px">Uninstalling keeps your history in case you come back. Delete <code>%APPDATA%\Akari Activity</code> (Windows) or <code>~/.config/Akari Activity</code> (Linux) to wipe it.</p>
+  </main>
+
+  <footer class="site-foot">
+    <p><a href="index.html">Home</a><a href="features.html">Features</a><a href="privacy.html">Privacy</a></p>
+    <p>Akari v0.1.0 · a hobby project · fonts under the SIL Open Font License</p>
+  </footer>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

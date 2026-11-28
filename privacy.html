@@ -1,0 +1,62 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Akari 明かり</title>
+<meta name="description" content="Akari keeps everything on your PC: no account, no cloud, no analytics.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="assets/favicon-64.png">
+<link rel="stylesheet" href="assets/site.css">
+<script>try { var t = localStorage.getItem('akari-site-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<style>
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 28px; align-items: end; }
+.intro .face { width: 220px; height: 220px; border: 3px solid var(--ink); border-radius: 50%; overflow: hidden; background: var(--panel); box-shadow: 6px 6px 0 var(--accent); }
+.intro .face img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+@media (max-width: 640px) { .intro { grid-template-columns: 1fr; } .intro .face { width: 140px; height: 140px; order: -1; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html"><img src="assets/akari-logo.png" alt="" width="42" height="42"><b>AKARI</b><span class="hanko" lang="ja" aria-hidden="true">明かり</span></a>
+    <nav aria-label="Pages">
+      <a href="features.html">Features</a>
+      <a href="download.html">Download</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <button class="theme-btn" id="theme" type="button" aria-label="Switch to the night page">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="doc-head intro">
+      <div>
+        <p class="kicker">Privacy</p>
+        <h1>Everything stays on your PC</h1>
+        <p class="lead">No account, no cloud, no analytics. Akari keeps your history in a local database and never sends it anywhere.</p>
+      </div>
+      <div class="face"><img src="assets/akari-face.webp" width="420" height="420" alt="A close-up of Akari"></div>
+    </div>
+
+    <div class="p-grid">
+      <div class="panel"><span class="caption">YOUR HISTORY</span><h2>A local database</h2><p>Stored in <code>%APPDATA%\Akari Activity</code> on Windows or <code>~/.config/Akari Activity</code> on Linux. Uninstalling keeps it; delete the folder to wipe it.</p></div>
+      <div class="panel"><span class="caption">THE EXTENSION</span><h2>Talks only to Akari</h2><p>It sends the active tab to Akari on <code>127.0.0.1</code>, with a pairing code. Web pages can't reach it, and private windows are logged without an address.</p></div>
+      <div class="panel"><span class="caption">GOING ONLINE</span><h2>Only for downloads you choose</h2><p>Akari goes online only to fetch the AI engine and model or the voice model, when you turn those on. The AI downloads are checked against their SHA-256.</p></div>
+      <div class="panel"><span class="caption">YOUR VOICE</span><h2>Never recorded</h2><p>Speech is turned into text on your PC. Audio is never saved or sent.</p></div>
+      <div class="panel"><span class="caption">HER PERSONALITY</span><h2>Written from your answers</h2><p>Her persona file stays on your PC. Nothing of yours ships in the installer.</p></div>
+      <div class="panel"><span class="caption">THIS WEBSITE</span><h2>No trackers here either</h2><p>No cookies, analytics or third-party scripts and fonts. It remembers your day/night choice in your own browser, and that's all.</p></div>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <p><a href="index.html">Home</a><a href="features.html">Features</a><a href="download.html">Download</a></p>
+    <p>Akari v0.1.0 · a hobby project</p>
+  </footer>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

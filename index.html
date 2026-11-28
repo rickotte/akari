@@ -1,0 +1,536 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akari 明かり</title>
+<meta name="description" content="Akari is a free screen-time tracker for Windows and Linux, hosted by a teasing manga companion. Everything stays on your PC.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3ead6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0a1f" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="assets/favicon-64.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Akari 明かり: your screen time, under her watch">
+<meta property="og:description" content="A free screen-time tracker for Windows and Linux. Everything stays on your PC.">
+<meta property="og:image" content="https://rickotte.github.io/akari/assets/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/dela-gothic-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bangers-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>
+  try { var t = localStorage.getItem('akari-site-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  // The page turn follows the reader's own scrolling, so it stays on even with reduced motion;
+  // only the automatic animations (typing, bouncing hint) are skipped then. Without JavaScript the pages stack.
+  document.documentElement.classList.add('book-mode');
+</script>
+<style>
+/* ===== The book: each leaf is one manga page. =====
+   Without .book-mode the leaves just stack, one screen each. */
+body.home { overflow-x: hidden; }
+.leaf { position: relative; height: 100vh; height: 100svh; min-height: 560px; }
+.sheet {
+  position: absolute; inset: 0;
+  background-color: var(--page);
+  background-image: var(--sky), radial-gradient(var(--page-tone) 1px, transparent 1.3px);
+  background-size: var(--bg-size);
+  padding: 72px 22px 66px;
+  display: flex; justify-content: center;
+}
+/* The spine: a soft shadow on the page edge, like a bound volume. */
+html:not(.book-mode) .sheet::after {
+  content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: 34px; pointer-events: none;
+  background: linear-gradient(to left, rgba(0,0,0,.12), transparent);
+}
+.grid { width: 100%; max-width: max(1160px, calc((100vh - 138px) * 1.75)); max-width: max(1160px, calc((100svh - 138px) * 1.75)); height: 100%; display: grid; gap: 14px; }
+
+html.book-mode { scroll-snap-type: y mandatory; }
+.book-mode .book { position: relative; height: calc(var(--n) * 100vh); height: calc(var(--n) * 100svh); }
+.book-mode .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; perspective: 2600px; perspective-origin: 50% 50%; }
+.book-mode .leaf { position: absolute; inset: 0; height: auto; min-height: 0; z-index: var(--z); }
+/* Light falls across a lifting page. */
+.book-mode .sheet { background: none; }
+/* The page itself (panels and gutters) is paper, so the page below never shows through its gutters. */
+.book-mode .grid {
+  position: relative; transform-origin: calc(100% + 14px) 50%; will-change: transform;
+  background-color: var(--page); background-image: var(--sky), radial-gradient(var(--page-tone) 1px, transparent 1.3px); background-size: var(--bg-size);
+  outline: 14px solid var(--page);
+}
+/* Light falls across a lifting page. */
+.book-mode .grid::after { content: ''; position: absolute; inset: -14px; pointer-events: none; z-index: 5; background: linear-gradient(to right, rgba(0,0,0,.3), rgba(0,0,0,0) 75%); opacity: var(--shade, 0); }
+.book-mode .leaf.gone { visibility: hidden; }
+.snap { position: absolute; left: 0; width: 1px; height: 100vh; height: 100svh; top: calc(var(--i) * 100vh); top: calc(var(--i) * 100svh); scroll-snap-align: start; scroll-snap-stop: always; pointer-events: none; }
+
+/* ===== Heads-up bar and page counter ===== */
+.hud { position: fixed; z-index: 100; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; pointer-events: none; }
+html:not(.book-mode) .hud { position: absolute; }
+.hud > * { pointer-events: auto; }
+.hud .brand img { width: 40px; height: 40px; }
+.hud .brand b { font-size: 22px; }
+.hud-right { display: flex; gap: 10px; align-items: center; }
+.hud-right .links { display: flex; gap: 2px; }
+.hud-right .links a { text-decoration: none; font-family: var(--font-sfx); font-size: 18px; letter-spacing: .06em; padding: 4px 8px; background: var(--page); }
+.pager {
+  position: fixed; z-index: 100; bottom: 14px; left: 50%; transform: translateX(-50%);
+  display: none; align-items: center; gap: 4px;
+  background: var(--panel); border: 2.5px solid var(--ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink); padding: 3px;
+}
+.book-mode .pager { display: flex; }
+.pager button { font: inherit; cursor: pointer; border: 0; background: transparent; color: var(--ink); width: 34px; height: 30px; border-radius: 999px; display: grid; place-items: center; }
+.pager button:hover { background: var(--accent-soft); }
+.pager button:disabled { opacity: .3; cursor: default; background: transparent; }
+.pager button svg { width: 18px; height: 18px; }
+.pager .count { font-weight: 700; font-size: 15px; letter-spacing: .04em; min-width: 54px; text-align: center; }
+
+/* ===== Panels inside a page ===== */
+.cell { position: relative; background: var(--panel); border: 3px solid var(--ink); min-width: 0; min-height: 0; overflow: hidden; }
+.cell.tone::before { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(var(--tone) 1.1px, transparent 1.4px); background-size: 6px 6px; -webkit-mask-image: linear-gradient(225deg, #000 0%, transparent 40%); mask-image: linear-gradient(225deg, #000 0%, transparent 40%); }
+.cell.lines { background-image: repeating-conic-gradient(from 0deg at var(--fx, 50%) var(--fy, 40%), var(--speed) 0deg 1.4deg, transparent 1.4deg 7deg); }
+.cell > .caption { top: 0; left: 0; }
+.words { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 46px 30px 30px; container-type: inline-size; }
+.words h2 { font-size: clamp(26px, 9cqi, 64px); }
+.words p { font-size: clamp(16px, 3.6cqi, 23px); margin: 0; max-width: 24em; }
+.words .more { align-self: flex-start; font-size: clamp(18px, 3.8cqi, 26px); }
+.shotbox { display: flex; align-items: center; justify-content: center; padding: 22px; background-color: var(--panel-2); }
+.shotbox img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(5px 5px 0 var(--ink)); }
+:root[data-theme="dark"] .shotbox img { filter: drop-shadow(5px 5px 0 var(--accent)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .shotbox img { filter: drop-shadow(5px 5px 0 var(--accent)); } }
+
+/* A character panel: the bubble gets its own band at the top, and she stands below it, so the two never overlap. */
+.scene { --band: 150px; }
+.scene .char { position: absolute; z-index: 1; bottom: 0; right: 6%; height: calc(100% - var(--band)); width: auto; max-width: none; filter: var(--char-filter); }
+.scene .say { position: absolute; z-index: 2; top: 24px; left: 24px; width: min(64%, 290px); font-size: 16px; padding: 16px 22px; }
+.scene .say .tail { bottom: -25px; left: 68%; transform: rotate(-28deg); }
+
+/* ----- Cover ----- */
+.p-cover .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.p-cover .words { padding: 40px 40px 34px; gap: 18px; container-type: inline-size; }
+.p-cover .kicker { font-family: var(--font-sfx); font-size: clamp(18px, 3.4cqi, 26px); letter-spacing: .14em; color: var(--accent); margin: 0; }
+.p-cover h1 { font-size: clamp(40px, 15cqi, 150px); line-height: .9; letter-spacing: .03em; display: flex; align-items: center; gap: .18em; }
+.p-cover .tagline { font-family: var(--font-letter); font-size: clamp(17px, 3.6cqi, 28px); color: var(--muted); }
+.p-cover .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 6px; }
+.p-cover .hint { font-family: var(--font-sfx); font-size: 18px; letter-spacing: .08em; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+.p-cover .hint svg { width: 18px; height: 18px; }
+.p-cover .os { font-size: 14px; color: var(--muted); margin: -6px 0 0; }
+.p-cover .scene { --band: 178px; --fx: 62%; --fy: 52%; }
+.p-cover .say { min-height: 96px; display: grid; place-items: center; width: min(62%, 300px); font-size: 17px; }
+.typed { display: block; }
+.caret { color: var(--accent); }
+.typing .caret { animation: blink .8s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) { .p-cover .hint svg { animation: nudge 1.6s ease-in-out infinite; } @keyframes nudge { 50% { transform: translateY(4px); } } }
+
+/* ----- One feature per page ----- */
+.p-feat .grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); grid-template-rows: minmax(0, 1fr); }
+.p-feat.flip .grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+.p-feat.flip .shotbox { order: 2; }
+.side { display: grid; gap: 14px; grid-template-rows: minmax(0, 1fr) minmax(0, auto); min-height: 0; }
+/* Close-up of her eyes with her line beside them, in the same panel. */
+.eyes { height: clamp(150px, 26vh, 230px); --fx: 80%; --fy: 50%; }
+.eyes img { position: absolute; top: 0; right: 0; height: 100%; width: 56%; object-fit: cover; object-position: 26% 50%; border-left: 3px solid var(--ink); background: var(--panel); }
+.eyes .bubble { position: absolute; z-index: 2; left: 12px; top: 50%; transform: translateY(-50%); width: calc(44% - 52px); font-size: 15.5px; padding: 12px 16px; }
+.eyes .bubble .tail { right: -28px; top: calc(50% - 14px); transform: rotate(-90deg); }
+.popupbox { --fx: 40%; --fy: 55%; display: flex; align-items: center; justify-content: center; padding: 26px; }
+.popupbox img { width: min(100%, 620px); height: 100%; object-fit: contain; }
+
+/* ----- Three small panels ----- */
+.p-trio .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, auto) minmax(0, 1fr); }
+.p-trio .head { grid-column: 1 / -1; padding: 30px 30px 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
+.p-trio .head { container-type: inline-size; }
+.p-trio .head h2 { font-size: clamp(26px, 4.2cqi, 60px); }
+.trio { container-type: inline-size; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; padding: 46px 28px 28px; text-decoration: none; }
+.trio .icon { width: 78px; height: 78px; border: 3px solid var(--ink); border-radius: 50%; display: grid; place-items: center; background: var(--panel-2); box-shadow: 4px 4px 0 var(--accent); margin-bottom: 4px; }
+.trio .icon svg { width: 38px; height: 38px; }
+.trio h3 { font-size: clamp(19px, 8cqi, 34px); }
+.trio p { margin: 0; font-size: clamp(15px, 5.4cqi, 22px); }
+.trio .eg { font-family: var(--font-letter); color: var(--muted); font-size: 15.5px; border-left: 4px solid var(--accent); padding-left: 12px; margin: 6px 0 0; }
+
+/* ----- Just between us ----- */
+.p-secret .grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+.p-secret .scene { --band: 168px; --fx: 50%; --fy: 60%; }
+.p-secret .char { right: auto; left: 50%; transform: translateX(-50%); -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%); }
+.p-secret .say { width: min(80%, 330px); font-size: 17px; }
+.p-secret .say .tail { left: 52%; transform: rotate(-10deg); }
+.p-secret .words { align-items: flex-start; padding: 40px 40px 34px; gap: 18px; }
+.p-secret h2 { font-size: clamp(26px, 7cqi, 60px); }
+.nos { display: flex; flex-wrap: wrap; gap: 10px; }
+.nos span { font-family: var(--font-sfx); font-size: 22px; letter-spacing: .06em; border: 3px solid var(--ink); padding: 4px 14px 2px; background: var(--panel); transform: rotate(-2deg); }
+.nos span:nth-child(2) { transform: rotate(1.5deg); background: var(--accent); color: var(--accent-ink); }
+.nos span:nth-child(3) { transform: rotate(-1deg); }
+
+/* ----- To be continued ----- */
+.p-get .grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+.p-get .words { padding: 40px 40px 30px; gap: 18px; }
+.tbc {
+  font-family: var(--font-sfx); font-size: clamp(34px, 5.4vw, 72px); letter-spacing: .06em; line-height: 1;
+  display: inline-flex; align-items: center; gap: 12px; padding: 14px 54px 10px 22px;
+  background: var(--accent); color: var(--accent-ink); border: 3px solid var(--ink);
+  clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 50%, calc(100% - 40px) 100%, 0 100%);
+}
+.p-get h2 { font-size: clamp(24px, 2.8vw, 34px); }
+.p-get .win-line { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.p-get .linux { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.p-get .linux b { font-family: var(--font-sfx); font-weight: 400; font-size: 20px; letter-spacing: .06em; margin-right: 4px; }
+.p-get .linux .btn { padding: 7px 14px; font-size: 15px; }
+.p-get .fine { font-size: 14px; color: var(--muted); margin: 0; }
+.p-get .scene { --band: 150px; --fx: 50%; --fy: 45%; }
+.p-get .char { right: auto; left: 50%; transform: translateX(-50%); bottom: -2%; }
+.p-get .say { width: calc(100% - 48px); }
+.p-get .say .tail { left: 46%; transform: rotate(-6deg); }
+.p-get h2 { font-size: clamp(30px, 8cqi, 80px); }
+.p-end .grid { grid-template-columns: 1fr; }
+.ending { --fx: 50%; --fy: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center; padding: 40px 24px; }
+.ending .tbc { font-size: clamp(44px, 8vw, 110px); }
+.ending .next { font-family: var(--font-letter); font-size: clamp(18px, 2vw, 24px); margin: 0; background: var(--panel); padding: 2px 10px; }
+.ending .foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; font-family: var(--font-sfx); font-size: 20px; letter-spacing: .06em; }
+.ending .foot a { text-decoration: none; background: var(--panel); padding: 0 6px; }
+.ending .foot a:hover { color: var(--accent); }
+.ending .fine { font-size: 13px; color: var(--muted); margin: 0; background: var(--panel); padding: 0 8px; }
+
+/* ===== Phones and narrow windows ===== */
+@media (max-width: 860px) {
+  .sheet { padding: 66px 12px 60px; }
+  .grid { gap: 10px; }
+  .hud { padding: 12px 12px; }
+  .hud-right .links { display: none; }
+  /* On a short, wide panel she stands at the right and the bubble sits to her left. */
+  .scene { --band: 0px; }
+  .scene .char { right: -6%; }
+  .scene .say { top: 50%; transform: translateY(-50%); left: 12px; width: 50%; font-size: 14.5px; padding: 12px 14px; }
+  .scene .say .tail { left: auto; bottom: auto; right: -29px; top: calc(50% - 14px); transform: rotate(-90deg); }
+
+  .p-cover .grid { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  .p-cover .scene { order: -1; --band: 0px; }
+  .p-cover .say { min-height: 0; width: 44%; font-size: 14.5px; }
+  .p-cover .char { height: 92%; right: -10%; }
+  .p-cover .words { padding: 22px 20px 20px; gap: 12px; }
+  .p-cover h1 { font-size: clamp(44px, 17cqi, 84px); }
+  .p-cover .tagline { font-size: 17px; }
+  .p-cover .cta .btn { flex: 1 1 auto; }
+
+  .p-feat .grid, .p-feat.flip .grid { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .p-feat.flip .shotbox, .p-feat .shotbox, .p-feat .popupbox { order: 2; }
+  .side { grid-template-rows: auto; }
+  .eyes { display: none; }
+  .words { padding: 40px 20px 20px; gap: 10px; }
+  .words h2 { font-size: clamp(24px, 7vw, 32px); }
+  .words p { font-size: 16px; }
+  .shotbox { padding: 12px; }
+  .popupbox { padding: 14px; }
+
+  .p-trio .grid { grid-template-columns: 1fr; grid-template-rows: auto repeat(3, minmax(0, 1fr)); }
+  .p-trio .head { padding: 18px 18px 14px; }
+  .p-trio .head h2 { font-size: 26px; }
+  .trio { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 14px 16px; }
+  .trio .icon { width: 50px; height: 50px; margin: 0; box-shadow: 3px 3px 0 var(--accent); }
+  .trio .icon svg { width: 26px; height: 26px; }
+  .trio > div { flex: 1 1 0; min-width: 0; }
+  .trio h3 { font-size: 19px; }
+  .trio p { font-size: 14.5px; line-height: 1.45; }
+  .trio .eg, .trio > .caption { display: none; }
+
+  .p-secret .grid { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  .p-secret .scene { --band: 104px; }
+  .p-secret .say { top: 14px; left: 50%; transform: translateX(-50%); width: min(86%, 320px); }
+  .p-secret .say .tail { left: 50%; right: auto; top: auto; bottom: -25px; transform: rotate(-8deg); }
+  .p-secret .words { padding: 36px 20px 22px; gap: 12px; }
+  .nos span { font-size: 18px; }
+
+  .p-get .grid { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  .p-get .scene { order: -1; }
+  .p-get .char { left: auto; right: 10%; transform: none; bottom: -4%; height: 104%; }
+  .p-get .say { width: 42%; }
+  .p-get .words { padding: 40px 20px 20px; gap: 12px; }
+  .ending .foot { font-size: 18px; }
+  .ending .tbc { font-size: 40px; padding: 10px 42px 7px 16px; clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 50%, calc(100% - 30px) 100%, 0 100%); }
+}
+@media (max-width: 860px) and (max-height: 700px) {
+  .p-cover h1 { font-size: 52px; }
+  .p-cover .tagline { display: none; }
+  .trio p { display: none; }
+}
+@media (min-width: 861px) and (max-height: 720px) {
+  .words p { font-size: 16px; }
+  .eyes { display: none; }
+  .p-cover h1 { font-size: clamp(44px, 13cqi, 110px); }
+  .trio .eg { display: none; }
+}
+html:not(.book-mode) .leaf { min-height: 640px; }
+</style>
+</head>
+<body class="home">
+<a class="skip" href="#get">Skip to download</a>
+
+<header class="hud">
+  <a class="brand" href="#p1" aria-label="Akari, first page">
+    <img src="assets/akari-logo.png" alt="" width="40" height="40">
+    <b>AKARI</b><span class="hanko" lang="ja" aria-hidden="true">明かり</span>
+  </a>
+  <div class="hud-right">
+    <nav class="links" aria-label="More pages">
+      <a href="features.html">Features</a>
+      <a href="download.html">Download</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <button class="theme-btn" id="theme" type="button" aria-label="Switch to the night page">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="book" id="book" style="--n:8">
+  <div class="stage">
+
+    <!-- 1 · Cover -->
+    <section class="leaf p-cover" id="p1" style="--z:8" aria-label="Page 1 of 8: Akari">
+      <div class="sheet"><div class="grid">
+        <div class="cell tone words">
+          <p class="kicker">A screen-time tracker</p>
+          <h1><span>AKARI</span><span class="hanko big" lang="ja">明かり</span></h1>
+          <p class="tagline">Your screen time, under her watch.</p>
+          <div class="cta">
+            <a class="btn btn-primary btn-big" href="#get">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20h16"/></svg>
+              <span data-os-label>Download free</span>
+            </a>
+            <span class="hint" aria-hidden="true">Scroll to turn the page
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </span>
+          </div>
+          <p class="os">Windows 10 &amp; 11 · Linux · free</p>
+        </div>
+        <div class="cell lines scene">
+          <div class="bubble say" id="cover-bubble" data-lines='["So. Where did your day go?","Sit down. I took notes.","Turn the page, darling."]'>
+            <span class="sr-only">Akari says: So. Where did your day go?</span>
+            <span class="typed" aria-hidden="true">So. Where did your day go?</span>
+            <svg class="tail" viewBox="0 0 36 28" aria-hidden="true"><path d="M2 0 Q12 15 5 28 Q22 17 32 0"/></svg>
+          </div>
+          <img class="char" src="assets/akari-desk.webp" width="664" height="918" alt="Akari, a woman with long black hair and glasses, twirling a pen" fetchpriority="high">
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 2 · The pie -->
+    <section class="leaf p-feat" id="p2" style="--z:7" aria-label="Page 2 of 8: your day in one pie">
+      <div class="sheet"><div class="grid">
+        <div class="cell tone shotbox">
+          <img class="only-light" src="assets/shots/day-light.webp" width="1500" height="1000" loading="lazy" alt="Akari's Day tab: today's split pie and screen time by category">
+          <img class="only-dark" src="assets/shots/day-dark.webp" width="1500" height="1000" loading="lazy" alt="Akari's Day tab in the night theme">
+        </div>
+        <div class="side">
+          <div class="cell tone words">
+            <span class="caption">THE PIE</span>
+            <h2>Where did your day go?</h2>
+            <p>Every app, game and site, quietly sorted into one pie.</p>
+            <a class="more" href="features.html#pie">How tracking works</a>
+          </div>
+          <div class="cell lines eyes">
+            <div class="bubble">21% games. I saw that.<svg class="tail" viewBox="0 0 36 28" aria-hidden="true"><path d="M2 0 Q12 15 5 28 Q22 17 32 0"/></svg></div>
+            <img src="assets/akari-eyes.webp" width="420" height="140" alt="" loading="lazy">
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 3 · The verdict -->
+    <section class="leaf p-feat flip" id="p3" style="--z:6" aria-label="Page 3 of 8: the daily report">
+      <div class="sheet"><div class="grid">
+        <div class="cell tone shotbox">
+          <img class="only-light" src="assets/shots/report-light.webp" width="1100" height="907" loading="lazy" alt="The daily report: a category pie, total screen time and highlights">
+          <img class="only-dark" src="assets/shots/report-dark.webp" width="1100" height="907" loading="lazy" alt="The daily report in the night theme">
+        </div>
+        <div class="cell tone words">
+          <span class="caption">THE VERDICT</span>
+          <h2>Every night, a report.</h2>
+          <p>Your day in one page. With her opinion of it.</p>
+          <a class="more" href="features.html#report">See the report</a>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 4 · Time's up -->
+    <section class="leaf p-feat" id="p4" style="--z:5" aria-label="Page 4 of 8: reminders">
+      <div class="sheet"><div class="grid">
+        <div class="cell lines popupbox">
+          <img class="only-light" src="assets/shots/popup-light.webp" width="640" height="500" loading="lazy" alt="A reminder pop-up: Akari sits on a card that says Time's up, YouTube Shorts, 32 minutes today, limit 30">
+          <img class="only-dark" src="assets/shots/popup-dark.webp" width="640" height="521" loading="lazy" alt="The reminder pop-up in the night theme">
+        </div>
+        <div class="cell tone words">
+          <span class="caption">TIME'S UP</span>
+          <h2>Set a limit.</h2>
+          <p>Go over it, and she comes to tell you in person.</p>
+          <a class="more" href="features.html#reminders">How reminders work</a>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 5 · And more -->
+    <section class="leaf p-trio" id="p5" style="--z:4" aria-label="Page 5 of 8: tasks, voice and local AI">
+      <div class="sheet"><div class="grid">
+        <div class="cell tone head">
+          <h2>She does a little more.</h2>
+          <a class="more" href="features.html">All features</a>
+        </div>
+        <a class="cell tone trio" href="features.html#tasks">
+          <span class="caption">TASKS</span>
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="m8 9 2 2 4-4M8 15.5h8"/></svg></span>
+          <div><h3>To-dos that nag</h3><p>Deadlines, and a nudge when it's time.</p></div>
+          <p class="eg">“Submit the report tomorrow at 5pm.”</p>
+        </a>
+        <a class="cell tone trio" href="features.html#voice">
+          <span class="caption">VOICE</span>
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span>
+          <div><h3>Talk to her</h3><p>Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd>, even mid-game.</p></div>
+          <p class="eg">“How much did I game this week?”</p>
+        </a>
+        <a class="cell tone trio" href="features.html#ai">
+          <span class="caption">LOCAL AI</span>
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 14 9l5.5 2-5.5 2-2 5.5-2-5.5L4.5 11 10 9z"/></svg></span>
+          <div><h3>An optional brain</h3><p>Runs on your own PC. Off until you want it.</p></div>
+          <p class="eg">No cloud. No account. No API key.</p>
+        </a>
+      </div></div>
+    </section>
+
+    <!-- 6 · Just between us -->
+    <section class="leaf p-secret" id="p6" style="--z:3" aria-label="Page 6 of 8: privacy">
+      <div class="sheet"><div class="grid">
+        <div class="cell lines scene">
+          <div class="bubble say">What you do here stays between us. I don't share.<svg class="tail" viewBox="0 0 36 28" aria-hidden="true"><path d="M2 0 Q12 15 5 28 Q22 17 32 0"/></svg></div>
+          <img class="char" src="assets/akari-face.webp" width="420" height="420" alt="A close-up of Akari, smiling" loading="lazy">
+        </div>
+        <div class="cell tone words">
+          <span class="caption">JUST BETWEEN US</span>
+          <h2>It all stays on your PC.</h2>
+          <div class="nos" aria-label="No account, no cloud, no tracking"><span>NO ACCOUNT</span><span>NO CLOUD</span><span>NO TRACKING</span></div>
+          <a class="more" href="privacy.html">Privacy</a>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 7 · Download -->
+    <section class="leaf p-get" id="p7" style="--z:2" aria-label="Page 7 of 8: download">
+      <div class="sheet" id="get"><div class="grid">
+        <div class="cell tone words">
+          <span class="caption accent">TAKE HER HOME</span>
+          <h2>Download Akari</h2>
+          <div class="win-line">
+            <a class="btn btn-primary btn-big" href="https://github.com/rickotte/akari/releases/download/v0.1.0/Akari-Setup-0.1.0.exe">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20h16"/></svg>
+              Windows <small>138 MB</small>
+            </a>
+            <span class="chip">Windows 10 &amp; 11 · 64-bit</span>
+          </div>
+          <div class="linux">
+            <b>LINUX</b>
+            <a class="btn" href="https://github.com/rickotte/akari/releases/download/v0.1.0/Akari-0.1.0-x86_64.AppImage">AppImage</a>
+            <a class="btn" href="https://github.com/rickotte/akari/releases/download/v0.1.0/akari_0.1.0_amd64.deb">.deb</a>
+            <a class="btn" href="https://github.com/rickotte/akari/releases/download/v0.1.0/akari-activity-0.1.0-1-x86_64.pkg.tar.zst">Arch</a>
+          </div>
+          <p class="fine">Free · version 0.1.0 · the browser extension is on the download page.</p>
+          <a class="more" href="download.html">All downloads &amp; install help</a>
+        </div>
+        <div class="cell lines scene">
+          <div class="bubble say">Well? Take me home.<svg class="tail" viewBox="0 0 36 28" aria-hidden="true"><path d="M2 0 Q12 15 5 28 Q22 17 32 0"/></svg></div>
+          <img class="char" src="assets/akari-sit.webp" width="482" height="1031" alt="Akari sitting with her legs crossed" loading="lazy">
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 8 · To be continued -->
+    <section class="leaf p-end" id="p8" style="--z:1" aria-label="Page 8 of 8: to be continued">
+      <div class="sheet"><div class="grid">
+        <div class="cell lines ending">
+          <span class="tbc">TO BE CONTINUED…</span>
+          <p class="next">The next chapter happens on your PC.</p>
+          <nav class="foot" aria-label="More pages"><a href="#p1">Back to the cover</a><a href="features.html">Features</a><a href="download.html">Download</a><a href="privacy.html">Privacy</a></nav>
+          <p class="fine">Akari v0.1.0 · free · a hobby project</p>
+        </div>
+      </div></div>
+    </section>
+
+  </div>
+</main>
+
+<nav class="pager" aria-label="Pages">
+  <button type="button" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="count" id="count" aria-live="polite">1 / 8</span>
+  <button type="button" id="next" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  var book = document.getElementById('book');
+  var stage = book.querySelector('.stage');
+  var leaves = [].slice.call(book.querySelectorAll('.leaf'));
+  var n = leaves.length;
+  var pages = leaves.map(function (l) { return l.querySelector('.grid'); });
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- Akari types her lines on the cover (an automatic animation, so not with reduced motion) ----
+  var bubble = document.getElementById('cover-bubble');
+  if (!reduce && bubble) {
+    var lines = JSON.parse(bubble.getAttribute('data-lines'));
+    var typed = bubble.querySelector('.typed'), sr = bubble.querySelector('.sr-only'), li = 0;
+    var caret = document.createElement('span'); caret.className = 'caret'; caret.textContent = '▍';
+    var type = function (line, k) {
+      bubble.classList.add('typing');
+      typed.textContent = line.slice(0, k); typed.appendChild(caret);
+      if (k < line.length) { setTimeout(function () { type(line, k + 1); }, /[.?,]/.test(line[k - 1]) ? 240 : 40); return; }
+      bubble.classList.remove('typing');
+      setTimeout(function () { li = (li + 1) % lines.length; sr.textContent = 'Akari says: ' + lines[li]; type(lines[li], 0); }, 4200);
+    };
+    setTimeout(function () { type(lines[0], 0); }, 700);
+  }
+
+  // ---- Page turning: scrolling one screen turns one page ----
+  var snaps = document.createDocumentFragment();
+  for (var i = 0; i < n; i++) { var s = document.createElement('div'); s.className = 'snap'; s.style.setProperty('--i', i); snaps.appendChild(s); }
+  book.appendChild(snaps);
+
+  var count = document.getElementById('count'), prev = document.getElementById('prev'), next = document.getElementById('next');
+  var current = -1, ticking = false;
+  function pageHeight() { return stage.clientHeight || window.innerHeight; }
+  function goTo(i) {
+    i = Math.max(0, Math.min(n - 1, i));
+    window.scrollTo({ top: book.offsetTop + i * pageHeight(), behavior: 'smooth' });
+  }
+  function render() {
+    ticking = false;
+    var h = pageHeight();
+    var p = Math.max(0, Math.min(n - 1, (window.scrollY - book.offsetTop) / h));
+    leaves.forEach(function (leaf, i) {
+      var t = Math.max(0, Math.min(1, p - i));
+      // The page lifts from its left edge and swings away around the right edge, the way manga pages turn.
+      var eased = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      pages[i].style.transform = t > 0 ? 'perspective(2400px) rotateY(' + (eased * 104).toFixed(2) + 'deg)' : '';
+      pages[i].style.setProperty('--shade', (Math.sin(t * Math.PI) * 0.9).toFixed(3));
+      leaf.classList.toggle('gone', t >= 0.999);
+      leaf.setAttribute('aria-hidden', t >= 0.999 ? 'true' : 'false');
+    });
+    var page = Math.round(p);
+    if (page !== current) {
+      current = page;
+      count.textContent = (page + 1) + ' / ' + n;
+      prev.disabled = page === 0;
+      next.disabled = page === n - 1;
+    }
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(render); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  prev.addEventListener('click', function () { goTo(current - 1); });
+  next.addEventListener('click', function () { goTo(current + 1); });
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var target = id === 'get' ? n - 1 : leaves.findIndex(function (l) { return l.id === id; });
+    if (target >= 0) a.addEventListener('click', function (e) { e.preventDefault(); goTo(target); });
+  });
+  // Keyboard users tabbing into a later page are taken to it.
+  leaves.forEach(function (leaf, i) { leaf.addEventListener('focusin', function () { if (i !== current) goTo(i); }); });
+  render();
+})();
+</script>
+</body>
+</html>
