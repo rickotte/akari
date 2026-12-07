@@ -27,9 +27,13 @@
 
   // Point "Download" buttons marked data-os at the visitor's system.
   var ua = navigator.userAgent;
-  var os = /Windows/.test(ua) ? 'windows' : (/Linux|X11/.test(ua) && !/Android/.test(ua)) ? 'linux' : '';
+  var os = /Android/.test(ua) ? 'android' : /Windows/.test(ua) ? 'windows' : /Linux|X11/.test(ua) ? 'linux' : '';
   document.querySelectorAll('[data-os-label]').forEach(function (el) {
     if (os === 'windows') el.textContent = 'Download for Windows';
     if (os === 'linux') el.textContent = 'Download for Linux';
+    if (os === 'android') el.textContent = 'Download for Android';
+    // The home page's button turns to the last pages, where Windows comes first; phones go to the Android page.
+    var link = el.closest('a');
+    if (os === 'android' && link && link.getAttribute('href') === '#get') link.setAttribute('href', 'android.html');
   });
 })();

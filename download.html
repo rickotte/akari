@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download · Akari 明かり</title>
-<meta name="description" content="Download Akari 0.4.0 for Windows or Linux, plus the optional browser extension, with install steps.">
+<meta name="description" content="Download Akari 0.5.0 for Windows, Linux or Android, plus the optional browser extension, with install steps.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/png" href="assets/favicon-64.png">
 <link rel="stylesheet" href="assets/site.css">
@@ -22,6 +22,7 @@
     <a class="brand" href="index.html"><img src="assets/akari-logo.png" alt="" width="42" height="42"><b>AKARI</b><span class="hanko" lang="ja" aria-hidden="true">明かり</span></a>
     <nav aria-label="Pages">
       <a href="features.html">Features</a>
+      <a href="android.html">Android</a>
       <a href="download.html" aria-current="page">Download</a>
       <a href="privacy.html">Privacy</a>
       <button class="theme-btn" id="theme" type="button" aria-label="Switch to the night page">
@@ -33,18 +34,18 @@
 
   <main id="main">
     <div class="doc-head">
-      <p class="kicker">Version 0.4.0 · free</p>
+      <p class="kicker">Version 0.5.0 · free</p>
       <h1>Download Akari</h1>
-      <p class="lead">For 64-bit Windows 10 and 11, and x64 Linux.</p>
-      <ul class="toc"><li><a href="#windows">Windows</a></li><li><a href="#linux">Linux</a></li><li><a href="#extension">Browser extension</a></li></ul>
+      <p class="lead">For 64-bit Windows 10 and 11, x64 Linux, and Android 11 and newer.</p>
+      <ul class="toc"><li><a href="#windows">Windows</a></li><li><a href="#linux">Linux</a></li><li><a href="#android">Android</a></li><li><a href="#extension">Browser extension</a></li></ul>
     </div>
 
     <div class="panel dl-card main win" id="windows">
       <span class="caption accent">WINDOWS</span>
       <div>
         <h3>Windows 10 &amp; 11</h3>
-        <p class="file">Akari-Setup-0.4.0.exe</p>
-        <div class="meta"><span class="chip hot">Installer</span><span class="chip">115 MB</span><span class="chip">v0.4.0</span></div>
+        <p class="file">Akari-Setup-0.5.0.exe</p>
+        <div class="meta"><span class="chip hot">Installer</span><span class="chip">116 MB</span><span class="chip">v0.5.0</span></div>
         <ol class="steps">
           <li>Run the installer. It installs for your user only, so there's no admin prompt.</li>
           <li>Windows may say it doesn't recognise the app, because the installer isn't signed yet. Choose <b>More info → Run anyway</b>.</li>
@@ -52,11 +53,11 @@
         </ol>
       </div>
       <div class="side">
-        <a class="btn btn-primary btn-big" href="https://github.com/rickotte/akari/releases/download/v0.4.0/Akari-Setup-0.4.0.exe">
+        <a class="btn btn-primary btn-big" href="https://github.com/rickotte/akari/releases/download/v0.5.0/Akari-Setup-0.5.0.exe">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20h16"/></svg>
           Download for Windows
         </a>
-        <details class="hash"><summary>SHA-256</summary><code>9c458fedf01ad8ce57e527384857c6550d6c6b885f29c0d9f7f5db0ebb44a380</code></details>
+        <details class="hash"><summary>SHA-256</summary><code>f1b6544c3d52438476e9764597b5789eae75fe1052474d7cc95c247fde4e3db0</code></details>
       </div>
     </div>
 
@@ -65,29 +66,29 @@
       <div class="panel dl-card">
         <span class="caption">ANY DISTRO</span>
         <h3>AppImage</h3>
-        <p class="file">Akari-0.4.0-x86_64.AppImage · 121 MB</p>
+        <p class="file">Akari-0.5.0-x86_64.AppImage · 122 MB</p>
         <p>Make it executable and run it. Needs <code>fuse3</code>, which most desktops have.</p>
-        <div class="cmd"><code>chmod +x Akari-0.4.0-x86_64.AppImage &amp;&amp; ./Akari-0.4.0-x86_64.AppImage</code><button class="copy" type="button">Copy</button></div>
-        <a class="btn" href="https://github.com/rickotte/akari/releases/download/v0.4.0/Akari-0.4.0-x86_64.AppImage">Download AppImage</a>
-        <details class="hash"><summary>SHA-256</summary><code>de34679cf503c2cf9db1ccc159cd6e57be5b364e0aed07a0829bc43cd30926a0</code></details>
+        <div class="cmd"><code>chmod +x Akari-0.5.0-x86_64.AppImage &amp;&amp; ./Akari-0.5.0-x86_64.AppImage</code><button class="copy" type="button">Copy</button></div>
+        <a class="btn" href="https://github.com/rickotte/akari/releases/download/v0.5.0/Akari-0.5.0-x86_64.AppImage">Download AppImage</a>
+        <details class="hash"><summary>SHA-256</summary><code>1e187b25b7540ad3622a48b649bf4dc72dc32fa95817c3a01945f8b6df2e82f4</code></details>
       </div>
       <div class="panel dl-card">
         <span class="caption">DEBIAN · UBUNTU · MINT</span>
         <h3>.deb</h3>
-        <p class="file">akari_0.4.0_amd64.deb · 110 MB</p>
+        <p class="file">akari_0.5.0_amd64.deb · 111 MB</p>
         <p>Installs to <code>/opt/Akari</code> with a menu entry.</p>
-        <div class="cmd"><code>sudo apt install ./akari_0.4.0_amd64.deb</code><button class="copy" type="button">Copy</button></div>
-        <a class="btn" href="https://github.com/rickotte/akari/releases/download/v0.4.0/akari_0.4.0_amd64.deb">Download .deb</a>
-        <details class="hash"><summary>SHA-256</summary><code>e2ffd3735c442eb60815bc8af87f9c3d07ca6598448d0db79b01f2c6e1b9033c</code></details>
+        <div class="cmd"><code>sudo apt install ./akari_0.5.0_amd64.deb</code><button class="copy" type="button">Copy</button></div>
+        <a class="btn" href="https://github.com/rickotte/akari/releases/download/v0.5.0/akari_0.5.0_amd64.deb">Download .deb</a>
+        <details class="hash"><summary>SHA-256</summary><code>b4005ddec135cd1f1b55a4decb16065776e8be8b15a701ef902116860eba2c7c</code></details>
       </div>
       <div class="panel dl-card">
         <span class="caption">ARCH · CACHYOS · MANJARO</span>
         <h3>pacman</h3>
-        <p class="file">akari-activity-0.4.0-1-x86_64.pkg.tar.zst · 132 MB</p>
+        <p class="file">akari-activity-0.5.0-1-x86_64.pkg.tar.zst · 132 MB</p>
         <p>Remove later with <code>sudo pacman -R akari-activity</code>.</p>
-        <div class="cmd"><code>sudo pacman -U ./akari-activity-0.4.0-1-x86_64.pkg.tar.zst</code><button class="copy" type="button">Copy</button></div>
-        <a class="btn" href="https://github.com/rickotte/akari/releases/download/v0.4.0/akari-activity-0.4.0-1-x86_64.pkg.tar.zst">Download .pkg.tar.zst</a>
-        <details class="hash"><summary>SHA-256</summary><code>ed710dd7a24d771a6a29432e536330777f5b2e363a0bb41411d3b0a13f036c9c</code></details>
+        <div class="cmd"><code>sudo pacman -U ./akari-activity-0.5.0-1-x86_64.pkg.tar.zst</code><button class="copy" type="button">Copy</button></div>
+        <a class="btn" href="https://github.com/rickotte/akari/releases/download/v0.5.0/akari-activity-0.5.0-1-x86_64.pkg.tar.zst">Download .pkg.tar.zst</a>
+        <details class="hash"><summary>SHA-256</summary><code>20615a34a326f2ae82a2092e3c11b1f7ef3874f87bdf609bb35f245e3f6e2509</code></details>
       </div>
     </div>
     <div class="grid-2" style="margin-top:24px">
@@ -110,14 +111,36 @@
       </div>
     </div>
 
+    <h2 class="sec-title" id="android">Android</h2>
+    <div class="panel dl-card main win">
+      <span class="caption accent">ANDROID 11+</span>
+      <div>
+        <h3>Phones and tablets</h3>
+        <p class="file">Akari-0.5.0.apk · 3 MB</p>
+        <div class="meta"><span class="chip hot">APK</span><span class="chip">not on Google Play</span><span class="chip">v0.5.0</span></div>
+        <ol class="steps">
+          <li>Download it on your phone and open it. Allow your browser to install apps when Android asks.</li>
+          <li>Play Protect may warn about an unknown app: <b>More details → Install anyway</b>.</li>
+          <li>Akari walks you through Usage access and the other switches. <a href="android.html">More about the phone version</a>.</li>
+        </ol>
+      </div>
+      <div class="side">
+        <a class="btn btn-primary btn-big" href="https://github.com/rickotte/akari/releases/download/v0.5.0/Akari-0.5.0.apk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20h16"/></svg>
+          Download for Android
+        </a>
+        <details class="hash"><summary>SHA-256</summary><code>5b4c961227bd7b76da2e7c8233b2f26fb2f8036b62f870f87d858c25e3e4477b</code></details>
+      </div>
+    </div>
+
     <h2 class="sec-title" id="extension">Browser extension <span class="small" style="font-family:var(--font-body)">optional</span></h2>
     <div class="grid-2">
       <div class="panel">
         <span class="caption">WHAT IT DOES</span>
         <p>Tells Akari which site and YouTube video you're on, so the pie can say “YouTube › Shorts” instead of just “Brave”. It talks only to Akari on your own PC.</p>
         <p style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 0">
-          <a class="btn" href="https://github.com/rickotte/akari/releases/download/v0.4.0/akari-bridge-chromium-0.4.0.zip">Chrome, Brave, Edge <small>39 KB</small></a>
-          <a class="btn" href="https://github.com/rickotte/akari/releases/download/v0.4.0/akari-bridge-firefox-0.4.0.zip">Firefox <small>39 KB</small></a>
+          <a class="btn" href="https://github.com/rickotte/akari/releases/download/v0.5.0/akari-bridge-chromium-0.5.0.zip">Chrome, Brave, Edge <small>39 KB</small></a>
+          <a class="btn" href="https://github.com/rickotte/akari/releases/download/v0.5.0/akari-bridge-firefox-0.5.0.zip">Firefox <small>39 KB</small></a>
         </p>
         <p class="small" style="margin:14px 0 0">On Windows the installer already includes it: ⚙ Settings → Browser extension opens its folder.</p>
       </div>
@@ -135,8 +158,8 @@
   </main>
 
   <footer class="site-foot">
-    <p><a href="index.html">Home</a><a href="features.html">Features</a><a href="privacy.html">Privacy</a></p>
-    <p>Akari v0.4.0 · a hobby project · fonts under the SIL Open Font License</p>
+    <p><a href="index.html">Home</a><a href="features.html">Features</a><a href="privacy.html">Privacy</a><a href="android.html">Android</a></p>
+    <p>Akari v0.5.0 · a hobby project · fonts under the SIL Open Font License</p>
   </footer>
 </div>
 <script src="assets/site.js"></script>

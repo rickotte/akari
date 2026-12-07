@@ -5,8 +5,8 @@
 <h1 align="center">Akari 明かり</h1>
 
 <p align="center">
-  A screen-time tracker for Windows and Linux, hosted by a manga companion who reports on your day.<br>
-  Free, and everything stays on your PC.
+  A screen-time tracker for Windows, Linux and Android, hosted by a manga companion who reports on your day.<br>
+  Free, and everything stays on your device.
 </p>
 
 <p align="center">
@@ -25,6 +25,7 @@
 - An evening report with a category pie, highlights and Akari's verdict
 - Reminders and limits ("Shorts 30 min a day"), a task list, and voice commands
 - An optional AI that runs entirely on your PC, never in the cloud
+- An Android app with the same pie, reminders and report; the phone keeps its own history
 
 ## Download
 
@@ -34,6 +35,7 @@
 | Arch, CachyOS, Manjaro | `akari-activity-<version>-1-x86_64.pkg.tar.zst` |
 | Ubuntu, Debian, Mint | `akari_<version>_amd64.deb` |
 | Any x64 Linux | `Akari-<version>-x86_64.AppImage` |
+| Android 11+ | `Akari-<version>.apk` (not on Google Play) |
 | Browser extension | `akari-bridge-chromium-<version>.zip` / `akari-bridge-firefox-<version>.zip` |
 
 All files are on the [releases page](https://github.com/rickotte/akari/releases/latest). The website's [download page](https://rickotte.github.io/akari/download.html) has install steps and SHA-256 checksums.

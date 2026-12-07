@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android · Akari 明かり</title>
+<meta name="description" content="Akari is on Android too: the same pie, reminders, to-dos and daily report on your phone, as a free APK for Android 11 and newer.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="assets/favicon-64.png">
+<link rel="stylesheet" href="assets/site.css">
+<script>try { var t = localStorage.getItem('akari-site-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<style>
+.hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: center; padding: 40px 0 8px; }
+.hero .lead { font-size: 18px; color: var(--muted); max-width: 32em; margin: 14px 0 0; }
+.hero .get { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 26px; }
+.hero .fine { font-size: 14px; color: var(--muted); margin: 14px 0 0; }
+.phone { display: flex; justify-content: center; }
+.phone img { width: min(100%, 330px); height: auto; filter: drop-shadow(7px 8px 0 var(--ink)); }
+:root[data-theme="dark"] .phone img { filter: drop-shadow(7px 8px 0 var(--accent)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .phone img { filter: drop-shadow(7px 8px 0 var(--accent)); } }
+.perms td:first-child { font-weight: 700; white-space: nowrap; }
+.perms td { padding: 8px 12px 8px 0; vertical-align: top; border-bottom: 1.5px dashed var(--line); }
+.perms { border-collapse: collapse; width: 100%; font-size: 15px; }
+@media (max-width: 760px) { .hero { grid-template-columns: 1fr; gap: 24px; padding-top: 24px; } .phone { order: -1; } .phone img { width: min(62%, 230px); } .perms td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html"><img src="assets/akari-logo.png" alt="" width="42" height="42"><b>AKARI</b><span class="hanko" lang="ja" aria-hidden="true">明かり</span></a>
+    <nav aria-label="Pages">
+      <a href="features.html">Features</a>
+      <a href="android.html" aria-current="page">Android</a>
+      <a href="download.html">Download</a>
+      <a href="privacy.html">Privacy</a>
+      <button class="theme-btn" id="theme" type="button" aria-label="Switch to the night page">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="hero">
+      <div>
+        <p class="kicker" style="font-family:var(--font-sfx);font-size:20px;letter-spacing:.1em;color:var(--accent);margin:0 0 6px">New in 0.5.0 · Android</p>
+        <h1 style="font-size:clamp(34px,5.4vw,56px)">She's on your phone too.</h1>
+        <p class="lead">The same Akari, on Android 11 and newer: the pie, reminders that pop up over other apps, to-dos and the evening report. The phone keeps its own history; nothing syncs with your PC, and your history never leaves the phone.</p>
+        <div class="get">
+          <a class="btn btn-primary btn-big" href="https://github.com/rickotte/akari/releases/download/v0.5.0/Akari-0.5.0.apk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20h16"/></svg>
+            Android <small>3 MB</small>
+          </a>
+          <span class="chip">APK · Android 11+</span>
+        </div>
+        <p class="fine">Free · not on Google Play · the SHA-256 is on the <a href="download.html#android">download page</a>. The screenshot shows a made-up day.</p>
+      </div>
+      <div class="phone">
+        <img class="only-light" src="assets/shots/phone-light.webp" width="564" height="1188" alt="A phone showing Akari's Day tab: today's split pie, Akari saying “Afternoon. Let's see what you've been up to… oh. Oh, darling.”, 4 hours 32 minutes of screen time and the categories">
+        <img class="only-dark" src="assets/shots/phone-dark.webp" width="564" height="1188" alt="The same phone with Akari in the night theme">
+      </div>
+    </div>
+
+    <h2 class="sec-title" id="what">What she does on the phone</h2>
+    <div class="grid-2">
+      <div class="panel">
+        <span class="caption">SAME AS THE PC</span>
+        <ul>
+          <li><b>Which app is on screen</b>, sorted into the same categories and pie. The last week is filled in on first start.</li>
+          <li><b>Limits and reminders</b> per app, popping up over whatever you're doing, with the same lines, sounds, follow-ups and “5 more minutes”.</li>
+          <li><b>To-dos</b> with deadlines and reminders on time, even after a restart.</li>
+          <li><b>The evening report</b>, shared as text.</li>
+          <li><b>Signed updates</b>: she asks before installing a newer version, and only versions signed by the developer install.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <span class="caption">OPTIONAL</span>
+        <ul>
+          <li><b>Websites in browsers.</b> Time in Chrome, Brave, Firefox, Edge and others is filed by site, like on the PC. She reads only the address bar and keeps the site and page, never your search words.</li>
+          <li><b>Shorts and Reels.</b> She notices when the Shorts or Reels player is on screen in the YouTube and Instagram apps, so a limit can cover just those.</li>
+        </ul>
+        <h3 style="font-size:18px;margin:18px 0 6px">Not yet</h3>
+        <ul>
+          <li>No AI on the phone: Tell Akari, Ask and the written verdict are greyed out.</li>
+          <li>No voice commands (your keyboard's voice typing works), and no browser extension.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="sec-title" id="install">Install</h2>
+    <div class="grid-2">
+      <div class="panel">
+        <span class="caption accent">THREE STEPS</span>
+        <ol class="steps">
+          <li>Download <b>Akari-0.5.0.apk</b> on your phone and open it.</li>
+          <li>Android asks whether your browser may install apps: allow it for this once. Play Protect may warn about an unknown app; choose <b>More details → Install anyway</b>.</li>
+          <li>Open Akari. She introduces herself and walks you through the switches below, each with a button to the right Android screen.</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <span class="caption">THE SWITCHES</span>
+        <table class="perms">
+          <tr><td>Usage access</td><td>Seeing which app is on screen. Without it, nothing is tracked.</td></tr>
+          <tr><td>Display over other apps</td><td>Reminders pop up over what you're doing. Without it they come as notifications.</td></tr>
+          <tr><td>Notifications</td><td>The evening report, and reminders without pop-ups.</td></tr>
+          <tr><td>Run in the background</td><td>Reminders keep working with the app closed.</td></tr>
+          <tr><td>Websites in browsers</td><td>Optional. Android 13 and later first need App info → ⋮ → <b>Allow restricted settings</b>.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <h2 class="sec-title" id="privacy">Between you and your phone</h2>
+    <div class="p-grid" style="margin-top:0">
+      <div class="panel"><span class="caption">YOUR HISTORY</span><h2>Stays on the phone</h2><p>No account, no cloud backup and no copying to a new phone. Uninstalling the app deletes its history, as Android does for every app.</p></div>
+      <div class="panel"><span class="caption">GOING ONLINE</span><h2>Two small things</h2><p>Every few hours after you open her, she asks GitHub for a newer version (you can turn that off). With “Websites in browsers” on, she looks up each YouTube video once on youtube.com to learn its title and category. Nothing about you is sent.</p></div>
+      <div class="panel"><span class="caption">A QUIET NOTIFICATION</span><h2>While reminders are on</h2><p>Android requires one for anything that checks in the background. She only checks while the screen is on.</p></div>
+      <div class="panel"><span class="caption">SOME PHONES</span><h2>Extra battery savers</h2><p>Xiaomi, Samsung, OnePlus, Oppo, Realme, Huawei and vivo add their own. ⚙ Settings → Phone tells you the switch for yours.</p></div>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <p><a href="index.html">Home</a><a href="features.html">Features</a><a href="download.html">Download</a><a href="privacy.html">Privacy</a></p>
+    <p>Akari v0.5.0 · a hobby project · fonts under the SIL Open Font License</p>
+  </footer>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

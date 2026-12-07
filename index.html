@@ -178,6 +178,13 @@ html:not(.book-mode) .hud { position: absolute; }
 .p-get .say .tail { left: 46%; transform: rotate(-6deg); }
 .p-get h2 { font-size: clamp(30px, 8cqi, 80px); }
 .p-end .grid { grid-template-columns: 1fr; }
+.p-phone .grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.p-phone .words { padding: 40px 40px 34px; gap: 16px; }
+.p-phone h2 { font-size: clamp(28px, 7cqi, 64px); }
+.phonebox { display: flex; align-items: center; justify-content: center; padding: 18px; background-color: var(--panel-2); }
+.phonebox img { height: 100%; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(5px 6px 0 var(--ink)); }
+:root[data-theme="dark"] .phonebox img { filter: drop-shadow(5px 6px 0 var(--accent)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .phonebox img { filter: drop-shadow(5px 6px 0 var(--accent)); } }
 .ending { --fx: 50%; --fy: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center; padding: 40px 24px; }
 .ending .tbc { font-size: clamp(44px, 8vw, 110px); }
 .ending .next { font-family: var(--font-letter); font-size: clamp(18px, 2vw, 24px); margin: 0; background: var(--panel); padding: 2px 10px; }
@@ -209,6 +216,8 @@ html:not(.book-mode) .hud { position: absolute; }
 
   .p-feat .grid, .p-feat.flip .grid { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
   .p-feat.flip .shotbox, .p-feat .shotbox, .p-feat .popupbox { order: 2; }
+  .p-phone .grid { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .p-phone .words { padding: 44px 22px 20px; }
   .side { grid-template-rows: auto; }
   .eyes { display: none; }
   .words { padding: 40px 20px 20px; gap: 10px; }
@@ -268,6 +277,7 @@ html:not(.book-mode) .leaf { min-height: 640px; }
   <div class="hud-right">
     <nav class="links" aria-label="More pages">
       <a href="features.html">Features</a>
+      <a href="android.html">Android</a>
       <a href="download.html">Download</a>
       <a href="privacy.html">Privacy</a>
     </nav>
@@ -278,11 +288,11 @@ html:not(.book-mode) .leaf { min-height: 640px; }
   </div>
 </header>
 
-<main class="book" id="book" style="--n:8">
+<main class="book" id="book" style="--n:9">
   <div class="stage">
 
     <!-- 1 · Cover -->
-    <section class="leaf p-cover" id="p1" style="--z:8" aria-label="Page 1 of 8: Akari">
+    <section class="leaf p-cover" id="p1" style="--z:9" aria-label="Page 1 of 9: Akari">
       <div class="sheet"><div class="grid">
         <div class="cell tone words">
           <p class="kicker">A screen-time tracker</p>
@@ -297,7 +307,7 @@ html:not(.book-mode) .leaf { min-height: 640px; }
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
             </span>
           </div>
-          <p class="os">Windows 10 &amp; 11 · Linux · free</p>
+          <p class="os">Windows 10 &amp; 11 · Linux · Android · free</p>
         </div>
         <div class="cell lines scene">
           <div class="bubble say" id="cover-bubble" data-lines='["So. Where did your day go?","Sit down. I took notes.","Turn the page, darling."]'>
@@ -311,7 +321,7 @@ html:not(.book-mode) .leaf { min-height: 640px; }
     </section>
 
     <!-- 2 · The pie -->
-    <section class="leaf p-feat" id="p2" style="--z:7" aria-label="Page 2 of 8: your day in one pie">
+    <section class="leaf p-feat" id="p2" style="--z:8" aria-label="Page 2 of 9: your day in one pie">
       <div class="sheet"><div class="grid">
         <div class="cell tone shotbox">
           <img class="only-light" src="assets/shots/day-light.webp" width="1500" height="1000" loading="lazy" alt="Akari's Day tab: today's split pie and screen time by category">
@@ -333,7 +343,7 @@ html:not(.book-mode) .leaf { min-height: 640px; }
     </section>
 
     <!-- 3 · The verdict -->
-    <section class="leaf p-feat flip" id="p3" style="--z:6" aria-label="Page 3 of 8: the daily report">
+    <section class="leaf p-feat flip" id="p3" style="--z:7" aria-label="Page 3 of 9: the daily report">
       <div class="sheet"><div class="grid">
         <div class="cell tone shotbox">
           <img class="only-light" src="assets/shots/report-light.webp" width="1100" height="907" loading="lazy" alt="The daily report: a category pie, total screen time and highlights">
@@ -349,7 +359,7 @@ html:not(.book-mode) .leaf { min-height: 640px; }
     </section>
 
     <!-- 4 · Time's up -->
-    <section class="leaf p-feat" id="p4" style="--z:5" aria-label="Page 4 of 8: reminders">
+    <section class="leaf p-feat" id="p4" style="--z:6" aria-label="Page 4 of 9: reminders">
       <div class="sheet"><div class="grid">
         <div class="cell lines popupbox">
           <img class="only-light" src="assets/shots/popup-light.webp" width="640" height="500" loading="lazy" alt="A reminder pop-up: Akari sits on a card that says Time's up, YouTube Shorts, 32 minutes today, limit 30">
@@ -365,7 +375,7 @@ html:not(.book-mode) .leaf { min-height: 640px; }
     </section>
 
     <!-- 5 · And more -->
-    <section class="leaf p-trio" id="p5" style="--z:4" aria-label="Page 5 of 8: tasks, voice and local AI">
+    <section class="leaf p-trio" id="p5" style="--z:5" aria-label="Page 5 of 9: tasks, voice and local AI">
       <div class="sheet"><div class="grid">
         <div class="cell tone head">
           <h2>She does a little more.</h2>
@@ -393,7 +403,7 @@ html:not(.book-mode) .leaf { min-height: 640px; }
     </section>
 
     <!-- 6 · Just between us -->
-    <section class="leaf p-secret" id="p6" style="--z:3" aria-label="Page 6 of 8: privacy">
+    <section class="leaf p-secret" id="p6" style="--z:4" aria-label="Page 6 of 9: privacy">
       <div class="sheet"><div class="grid">
         <div class="cell lines scene">
           <div class="bubble say">What you do here stays between us. I don't share.<svg class="tail" viewBox="0 0 36 28" aria-hidden="true"><path d="M2 0 Q12 15 5 28 Q22 17 32 0"/></svg></div>
@@ -401,33 +411,54 @@ html:not(.book-mode) .leaf { min-height: 640px; }
         </div>
         <div class="cell tone words">
           <span class="caption">JUST BETWEEN US</span>
-          <h2>It all stays on your PC.</h2>
+          <h2>It all stays on your device.</h2>
           <div class="nos" aria-label="No account, no cloud, no tracking"><span>NO ACCOUNT</span><span>NO CLOUD</span><span>NO TRACKING</span></div>
           <a class="more" href="privacy.html">Privacy</a>
         </div>
       </div></div>
     </section>
 
-    <!-- 7 · Download -->
-    <section class="leaf p-get" id="p7" style="--z:2" aria-label="Page 7 of 8: download">
+    <!-- 7 · On your phone -->
+    <section class="leaf p-phone" id="p7" style="--z:3" aria-label="Page 7 of 9: Akari on Android">
+      <div class="sheet"><div class="grid">
+        <div class="cell tone words">
+          <span class="caption">ALSO ON YOUR PHONE</span>
+          <h2>She fits in your pocket.</h2>
+          <p>The same pie, reminders and evening report, on Android 11 and newer. Your phone keeps its own history.</p>
+          <a class="more" href="android.html">Akari for Android</a>
+        </div>
+        <div class="cell tone phonebox">
+          <img class="only-light" src="assets/shots/phone-light.webp" width="564" height="1188" loading="lazy" alt="A phone showing Akari's Day tab: today's split pie, Akari and the categories">
+          <img class="only-dark" src="assets/shots/phone-dark.webp" width="564" height="1188" loading="lazy" alt="The phone with Akari in the night theme">
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 8 · Download -->
+    <section class="leaf p-get" id="p8" style="--z:2" aria-label="Page 8 of 9: download">
       <div class="sheet" id="get"><div class="grid">
         <div class="cell tone words">
           <span class="caption accent">TAKE HER HOME</span>
           <h2>Download Akari</h2>
           <div class="win-line">
-            <a class="btn btn-primary btn-big" href="https://github.com/rickotte/akari/releases/download/v0.4.0/Akari-Setup-0.4.0.exe">
+            <a class="btn btn-primary btn-big" href="https://github.com/rickotte/akari/releases/download/v0.5.0/Akari-Setup-0.5.0.exe">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20h16"/></svg>
-              Windows <small>115 MB</small>
+              Windows <small>116 MB</small>
             </a>
             <span class="chip">Windows 10 &amp; 11 · 64-bit</span>
           </div>
           <div class="linux">
             <b>LINUX</b>
-            <a class="btn" href="https://github.com/rickotte/akari/releases/download/v0.4.0/Akari-0.4.0-x86_64.AppImage">AppImage</a>
-            <a class="btn" href="https://github.com/rickotte/akari/releases/download/v0.4.0/akari_0.4.0_amd64.deb">.deb</a>
-            <a class="btn" href="https://github.com/rickotte/akari/releases/download/v0.4.0/akari-activity-0.4.0-1-x86_64.pkg.tar.zst">Arch</a>
+            <a class="btn" href="https://github.com/rickotte/akari/releases/download/v0.5.0/Akari-0.5.0-x86_64.AppImage">AppImage</a>
+            <a class="btn" href="https://github.com/rickotte/akari/releases/download/v0.5.0/akari_0.5.0_amd64.deb">.deb</a>
+            <a class="btn" href="https://github.com/rickotte/akari/releases/download/v0.5.0/akari-activity-0.5.0-1-x86_64.pkg.tar.zst">Arch</a>
           </div>
-          <p class="fine">Free · version 0.4.0 · the browser extension is on the download page.</p>
+          <div class="linux">
+            <b>ANDROID</b>
+            <a class="btn" href="https://github.com/rickotte/akari/releases/download/v0.5.0/Akari-0.5.0.apk">APK</a>
+            <span class="chip">Android 11 and newer</span>
+          </div>
+          <p class="fine">Free · version 0.5.0 · the browser extension and install help are on the download page.</p>
           <a class="more" href="download.html">All downloads &amp; install help</a>
         </div>
         <div class="cell lines scene">
@@ -437,14 +468,14 @@ html:not(.book-mode) .leaf { min-height: 640px; }
       </div></div>
     </section>
 
-    <!-- 8 · To be continued -->
-    <section class="leaf p-end" id="p8" style="--z:1" aria-label="Page 8 of 8: to be continued">
+    <!-- 9 · To be continued -->
+    <section class="leaf p-end" id="p9" style="--z:1" aria-label="Page 9 of 9: to be continued">
       <div class="sheet"><div class="grid">
         <div class="cell lines ending">
           <span class="tbc">TO BE CONTINUED…</span>
-          <p class="next">The next chapter happens on your PC.</p>
-          <nav class="foot" aria-label="More pages"><a href="#p1">Back to the cover</a><a href="features.html">Features</a><a href="download.html">Download</a><a href="privacy.html">Privacy</a></nav>
-          <p class="fine">Akari v0.4.0 · free · a hobby project</p>
+          <p class="next">The next chapter happens on your PC. Or your phone.</p>
+          <nav class="foot" aria-label="More pages"><a href="#p1">Back to the cover</a><a href="features.html">Features</a><a href="android.html">Android</a><a href="download.html">Download</a><a href="privacy.html">Privacy</a></nav>
+          <p class="fine">Akari v0.5.0 · free · a hobby project</p>
         </div>
       </div></div>
     </section>
@@ -454,7 +485,7 @@ html:not(.book-mode) .leaf { min-height: 640px; }
 
 <nav class="pager" aria-label="Pages">
   <button type="button" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <span class="count" id="count" aria-live="polite">1 / 8</span>
+  <span class="count" id="count" aria-live="polite">1 / 9</span>
   <button type="button" id="next" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
 </nav>
 

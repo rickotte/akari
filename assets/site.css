@@ -243,6 +243,8 @@ kbd { border: 2px solid var(--ink); border-bottom-width: 4px; background: var(--
 .p-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 32px; }
 .p-grid .panel h2 { font-size: 22px; margin-bottom: 8px; }
 .p-grid .panel p { margin: 0; }
+/* An odd panel out at the end takes the whole row instead of leaving a gap. */
+.p-grid > .panel:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 @media (max-width: 860px) {
   .topic, .topic:nth-of-type(even) { grid-template-columns: 1fr; gap: 22px; padding-top: 44px; }
@@ -250,8 +252,12 @@ kbd { border: 2px solid var(--ink); border-bottom-width: 4px; background: var(--
   .grid-3 { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .top nav a { padding: 4px 6px; font-size: 17px; }
-  .brand b { display: none; }
+  /* Four links don't fit beside the logo on a phone: they get a row of their own. */
+  .top { flex-wrap: wrap; row-gap: 10px; }
+  .top nav { width: 100%; justify-content: space-between; border-top: 2px dashed var(--line); padding-top: 8px; }
+  .top nav a { padding: 4px 2px; font-size: 18px; }
+  .top nav .theme-btn { position: absolute; top: 16px; right: 0; margin: 0; }
+  .top { position: relative; }
   .grid-2, .p-grid { grid-template-columns: 1fr; }
   .panel { padding: 40px 18px 20px; }
   .shot-stack .float { right: -2%; width: 62%; }
