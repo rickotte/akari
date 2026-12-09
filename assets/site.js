@@ -25,6 +25,13 @@
     });
   });
 
+  document.querySelectorAll('[data-open-help]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var box = document.querySelector(a.getAttribute('href'));
+      if (box) box.open = true;
+    });
+  });
+
   // Point "Download" buttons marked data-os at the visitor's system.
   var ua = navigator.userAgent;
   var os = /Android/.test(ua) ? 'android' : /Windows/.test(ua) ? 'windows' : /Linux|X11/.test(ua) ? 'linux' : '';
