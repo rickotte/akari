@@ -274,17 +274,3 @@ kbd { border: 2px solid var(--ink); border-bottom-width: 4px; background: var(--
 }
 .brand .hanko { margin-left: 2px; }
 .hanko.big { font-size: .3em; padding: .3em .18em; border-width: 3px; border-radius: 8px; letter-spacing: .08em; }
-
-/* Install help: one calm line that opens to the fixes. */
-.known { margin: 16px 0 0; border: 2px dashed var(--accent); background: var(--accent-soft); font-size: 14.5px; line-height: 1.5; max-width: 40em; }
-.known summary { cursor: pointer; padding: 9px 14px; font-weight: 700; color: var(--ink); list-style: none; display: flex; align-items: center; gap: 10px; }
-.known summary::-webkit-details-marker { display: none; }
-.known summary::before { content: '+'; flex: none; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-family: var(--font-sfx); font-size: 18px; line-height: 1; }
-.known[open] summary::before { content: '–'; }
-.known summary:hover { color: var(--accent); }
-.known-body { padding: 0 16px 14px; }
-.known-body p { margin: 0 0 10px; }
-.known-body h4 { font-family: var(--font-sfx); font-weight: 400; font-size: 18px; letter-spacing: .06em; color: var(--accent); margin: 14px 0 6px; }
-.known-body ol { margin: 0 0 8px; padding-left: 22px; }
-.known-body li { margin-bottom: 4px; }
-.known-body .small { margin: 0; }

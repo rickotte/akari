@@ -44,39 +44,17 @@
   <main id="main">
     <div class="hero">
       <div>
-        <p class="kicker" style="font-family:var(--font-sfx);font-size:20px;letter-spacing:.1em;color:var(--accent);margin:0 0 6px">New in 0.5.0 · Android</p>
+        <p class="kicker" style="font-family:var(--font-sfx);font-size:20px;letter-spacing:.1em;color:var(--accent);margin:0 0 6px">Android · version 0.5.1</p>
         <h1 style="font-size:clamp(34px,5.4vw,56px)">She's on your phone too.</h1>
         <p class="lead">The same Akari, on Android 11 and newer: the pie, reminders that pop up over other apps, to-dos and the evening report. The phone keeps its own history; nothing syncs with your PC, and your history never leaves the phone.</p>
         <div class="get">
-          <a class="btn btn-primary btn-big" href="https://github.com/rickotte/akari/releases/download/v0.5.0/Akari-0.5.0.apk">
+          <a class="btn btn-primary btn-big" href="https://github.com/rickotte/akari/releases/download/v0.5.1/Akari-0.5.1.apk">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20h16"/></svg>
             Android <small>3 MB</small>
           </a>
           <span class="chip">APK · Android 11+</span>
         </div>
-        <details class="known" id="install-help">
-          <summary>Having problems installing the APK?</summary>
-          <div class="known-body">
-            <p>On some phones, mainly in India, Google Play Protect blocks Akari when it's installed from a browser, file manager or Quick Share, because of the optional “Websites in browsers” feature. A version without that feature follows in 0.5.1. Until then:</p>
-            <h4>Turn off Google Play Protect</h4>
-            <ol>
-              <li>Open the <b>Google Play Store</b> app.</li>
-              <li>Tap your <b>profile icon</b> in the top-right corner.</li>
-              <li>Tap <b>Play Protect</b>.</li>
-              <li>Tap the <b>Settings</b> (gear) icon in the top-right corner.</li>
-              <li>Turn off <b>Scan apps with Play Protect</b> (or pause it if you just want to try the app out) and confirm with <b>Turn off</b>. You may need to enter your PIN or unlock your phone.</li>
-            </ol>
-            <p class="small">You can turn it back on once Akari is installed.</p>
-            <h4>“Websites in browsers” won't switch on?</h4>
-            <ol>
-              <li>Open your phone's <b>Settings</b> app.</li>
-              <li>Tap <b>Apps</b>, then <b>Akari</b>. If you can't find it, tap <b>See all apps</b> or <b>App info</b> first.</li>
-              <li>Tap <b>More</b> (⋮) and then <b>Allow restricted settings</b>.</li>
-              <li>Follow the on-screen instructions.</li>
-            </ol>
-          </div>
-        </details>
-        <p class="fine">Free · not on Google Play · the SHA-256 is on the <a href="download.html#android">download page</a>. The screenshot shows a made-up day.</p>
+        <p class="fine">Free · installs like any app · a Google Play version is on its way · the SHA-256 is on the <a href="download.html#android">download page</a>. The screenshot shows a made-up day.</p>
       </div>
       <div class="phone">
         <img class="only-light" src="assets/shots/phone-light.webp" width="564" height="1188" alt="A phone showing Akari's Day tab: today's split pie, Akari saying “Afternoon. Let's see what you've been up to… oh. Oh, darling.”, 4 hours 32 minutes of screen time and the categories">
@@ -97,10 +75,11 @@
         </ul>
       </div>
       <div class="panel">
-        <span class="caption">OPTIONAL</span>
+        <span class="caption">ON THE PHONE</span>
         <ul>
-          <li><b>Websites in browsers.</b> Time in Chrome, Brave, Firefox, Edge and others is filed by site, like on the PC. She reads only the address bar and keeps the site and page, never your search words.</li>
-          <li><b>Shorts and Reels.</b> She notices when the Shorts or Reels player is on screen in the YouTube and Instagram apps, so a limit can cover just those.</li>
+          <li><b>Apps, not websites.</b> Time in a browser counts as the browser.</li>
+          <li><b>TikTok</b> (and TikTok Lite) counts as Social › TikTok, so a TikTok limit works like on the PC.</li>
+          <li><b>Shorts and Reels</b> count as YouTube and Instagram. The Google Play version, on its way, adds an optional switch to tell them apart.</li>
         </ul>
         <h3 style="font-size:18px;margin:18px 0 6px">Not yet</h3>
         <ul>
@@ -115,8 +94,8 @@
       <div class="panel">
         <span class="caption accent">THREE STEPS</span>
         <ol class="steps">
-          <li>Download <b>Akari-0.5.0.apk</b> on your phone and open it.</li>
-          <li>Android asks whether your browser may install apps: allow it for this once. Play Protect may warn about an unknown app; choose <b>More details → Install anyway</b>. If it says the app was <b>blocked</b> instead, see <a href="#install-help" data-open-help>Having problems installing the APK?</a></li>
+          <li>Download <b>Akari-0.5.1.apk</b> on your phone and open it.</li>
+          <li>Android asks whether your browser may install apps: allow it for this once. Play Protect may scan the app first.</li>
           <li>Open Akari. She introduces herself and walks you through the switches below, each with a button to the right Android screen.</li>
         </ol>
       </div>
@@ -127,7 +106,7 @@
           <tr><td>Display over other apps</td><td>Reminders pop up over what you're doing. Without it they come as notifications.</td></tr>
           <tr><td>Notifications</td><td>The evening report, and reminders without pop-ups.</td></tr>
           <tr><td>Run in the background</td><td>Reminders keep working with the app closed.</td></tr>
-          <tr><td>Websites in browsers</td><td>Optional. Android 13 and later first need App info → ⋮ → <b>Allow restricted settings</b>.</td></tr>
+          <tr><td>Alarms &amp; reminders</td><td>To-do reminders and the report on the minute. Without it they can come a few minutes late.</td></tr>
         </table>
       </div>
     </div>
@@ -135,7 +114,7 @@
     <h2 class="sec-title" id="privacy">Between you and your phone</h2>
     <div class="p-grid" style="margin-top:0">
       <div class="panel"><span class="caption">YOUR HISTORY</span><h2>Stays on the phone</h2><p>No account, no cloud backup and no copying to a new phone. Uninstalling the app deletes its history, as Android does for every app.</p></div>
-      <div class="panel"><span class="caption">GOING ONLINE</span><h2>Two small things</h2><p>Every few hours after you open her, she asks GitHub for a newer version (you can turn that off). With “Websites in browsers” on, she looks up each YouTube video once on youtube.com to learn its title and category. Nothing about you is sent.</p></div>
+      <div class="panel"><span class="caption">GOING ONLINE</span><h2>Only to check for updates</h2><p>Every few hours after you open her, she asks GitHub for a newer version (you can turn that off). That's all she goes online for, and nothing about you is sent.</p></div>
       <div class="panel"><span class="caption">A QUIET NOTIFICATION</span><h2>While reminders are on</h2><p>Android requires one for anything that checks in the background. She only checks while the screen is on.</p></div>
       <div class="panel"><span class="caption">SOME PHONES</span><h2>Extra battery savers</h2><p>Xiaomi, Samsung, OnePlus, Oppo, Realme, Huawei and vivo add their own. ⚙ Settings → Phone tells you the switch for yours.</p></div>
     </div>
@@ -143,7 +122,7 @@
 
   <footer class="site-foot">
     <p><a href="index.html">Home</a><a href="features.html">Features</a><a href="download.html">Download</a><a href="privacy.html">Privacy</a></p>
-    <p>Akari v0.5.0 · a hobby project · fonts under the SIL Open Font License</p>
+    <p>Akari v0.5.1 · a hobby project · fonts under the SIL Open Font License</p>
   </footer>
 </div>
 <script src="assets/site.js"></script>
